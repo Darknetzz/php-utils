@@ -200,6 +200,7 @@ class SQL extends Base {
             $searchParams = [];
             foreach ($keywords as $keyword) {
                 if ($strip_chars === True) {
+                    $keyword = trim($keyword);
                     $keyword = preg_replace("/[^a-zA-Z0-9]/", "", $keyword);
                 }
                 foreach ($columns as $column) {
@@ -270,6 +271,25 @@ class SQL extends Base {
             return $count;
         }
         
+
+        /**
+         * getTableColumns
+         * 
+         * Get the columns of a table
+         * 
+         * @param  string $table The table to get the columns of
+         * @return array The columns of the table
+         */
+        function getTableColumns(string $table) {
+            global $sql;
+            $columns = [];
+            $query = "SHOW COLUMNS FROM $table";
+            $result = $sql->executeQuery($query);
+            while ($row = $result->fetch_assoc()) {
+                $columns[] = $row['Field'];
+            }
+            return $columns;
+        }
 
 
 

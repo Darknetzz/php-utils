@@ -18,7 +18,7 @@ class Strings extends Base {
     * @param  int $lenCap The maximum length of the slug. Default is 0.
     * @return void
     */
-    function slugify(string $string, string $replace = '_', int $lenCap = 0) {
+    function slugify(string $string, string $replace = '-', int $lenCap = 0) {
         
         $search = [
             ' ', '-', '_', '.',
@@ -74,6 +74,7 @@ class Strings extends Base {
         return $string;
     }
 
+
     /**
      * appendGetParamsToUrl
      * 
@@ -81,9 +82,10 @@ class Strings extends Base {
      * 
      * @param  string $url The URL to append the parameters to
      * @param  array $params The parameters to append
+     * @param  bool $removeDuplicates Whether to remove duplicate parameters. Default is false.
      * @return string The new URL
      */
-    function appendGetParamsToUrl(string $url, array $params = []) {
+    function appendGetParamsToUrl(string $url, array $params = [], bool $removeDuplicates = True) {
         // Parse the URL into its components
         $urlComponents = parse_url($url);
 
@@ -95,6 +97,11 @@ class Strings extends Base {
 
         // Merge the existing parameters with the new ones
         $mergedParams = array_merge($existingParams, $params);
+
+        // Remove duplicate parameters if specified
+        if ($removeDuplicates) {
+            $mergedParams = array_unique($mergedParams);
+        }
 
         // Build the new query string
         $newQueryString = http_build_query($mergedParams);
