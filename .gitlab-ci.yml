@@ -32,6 +32,12 @@ phpunit:
   before_script:
     - apk add --quiet --no-cache git unzip
     - docker-php-ext-install mysqli > /dev/null
+    # the 8.6 image ships without mbstring
+    - |
+      if ! php -m | grep -qx mbstring; then
+        apk add --quiet --no-cache oniguruma-dev
+        docker-php-ext-install mbstring > /dev/null
+      fi
     - curl -fsSL https://getcomposer.org/download/latest-stable/composer.phar -o /usr/local/bin/composer
     - echo "$(curl -fsSL https://getcomposer.org/download/latest-stable/composer.phar.sha256)  /usr/local/bin/composer" | sha256sum -c -
     - chmod +x /usr/local/bin/composer
