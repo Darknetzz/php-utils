@@ -82,4 +82,4 @@ See [CHANGELOG.md](CHANGELOG.md) for recent improvements (strict types, exceptio
 ## Development
 
 - **Tests:** `composer install && vendor/bin/phpunit`
-- **CI:** GitHub Actions run PHPUnit on PHP 8.0–8.4 (see [.github/workflows/php.yml](.github/workflows/php.yml)).
+- **CI:** GitLab CI runs PHPUnit on PHP 8.2–8.6 and a syntax check on 8.0 and 8.1 (see [.gitlab-ci.yml](.gitlab-ci.yml)).

@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Strict types**: `declare(strict_types=1);` in all PHP library and test files.
 - **Vars::arrayContainsSubstring()**: Alias for `arrayInString()` with clearer naming.
 - **Tests**: New test classes for Crypto, Files, SQLite, Times, and Random.
-- **CI**: GitHub Actions workflow (`.github/workflows/php.yml`) running PHPUnit on PHP 8.0–8.4 for `main` and `dev`.
+- **CI**: GitLab CI (`.gitlab-ci.yml`) running PHPUnit on PHP 8.2–8.6 and a syntax check on 8.0 and 8.1.
 - **CHANGELOG.md**: This file.
 
 ### Removed
